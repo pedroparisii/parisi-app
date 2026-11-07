@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --muted: #f1f1ee;
+  --line: #e3e3df;
+  --ink: #16181d;
+  --border: #16181d83;
+  --body: #3f4550;
+  --subtle: #5c6370;
+  --accent: #2f5bea;
+  --accent-soft: #eef1fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1012;
+    --surface: #16181d;
+    --muted: #1f2228;
+    --line: #2a2d34;
+    --ink: #f2f2ef;
+    --border: #f2f2ef83;
+    --body: #b9bec8;
+    --subtle: #8a909c;
+    --accent: #7f9cff;
+    --accent-soft: #1c2440;
+  }
+}
+
+@theme inline {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-border: var(--border);
+  --color-body: var(--body);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply rounded-lg outline-2 outline-offset-4 outline-accent;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Stack do card de projeto: fechada por padrão, abre no hover/foco.
+   A margem negativa cancela o gap do card enquanto a linha está com altura 0. */
+.stack-reveal {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -0.875rem;
+  transition:
+    grid-template-rows 0.35s var(--ease),
+    margin-top 0.35s var(--ease);
+}
+
+.stack-reveal li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  .group:hover .stack-reveal,
+  .group:focus-visible .stack-reveal {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+  }
+
+  .group:hover .stack-reveal li,
+  .group:focus-visible .stack-reveal li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease);
+    transition-delay: calc(90ms + var(--i, 0) * 50ms);
+  }
+}
+
+/* Sem hover (touch): fica sempre aberta. */
+@media (hover: none) {
+  .stack-reveal {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+  }
+
+  .stack-reveal li {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Spotify: um vinil sai de trás da capa e gira enquanto a música toca. */
+.vinyl {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  background:
+    conic-gradient(transparent 0 10%, rgb(255 255 255 / 0.14) 15%, transparent 22% 60%, rgb(255 255 255 / 0.1) 65%, transparent 72%),
+    repeating-radial-gradient(circle, #141519 0 1.5px, #25272d 1.5px 2.5px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 4px 10px -2px rgb(0 0 0 / 0.4);
+  translate: 4px 0;
+  animation: spin 3s linear infinite paused;
+  transition: translate 0.6s var(--ease);
+}
+
+[data-playing='true'] .vinyl {
+  translate: 20px 0;
+  animation-play-state: running;
+}
+
+.group:hover .vinyl {
+  translate: 26px 0;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.eq-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #1db954;
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+*::-webkit-scrollbar { width: 8px; }
+*::-webkit-scrollbar-track { background: var(--card); }
+*::-webkit-scrollbar-thumb { 
+  background: var(--color-border);
+  border-radius: 3px; 
+}
