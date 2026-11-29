@@ -139,10 +139,8 @@
   animation-play-state: running;
 }
 
-/* No hover o disco sai mais um pouco e gira, mesmo quando não está tocando. */
 .group:hover .vinyl {
-  translate: 28px 0;
-  animation-play-state: running;
+  translate: 26px 0;
 }
 
 @keyframes spin {
