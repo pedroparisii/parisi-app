@@ -70,6 +70,15 @@ export type Project = ProjectIcon & {
 
 export const projects: Project[] = [
   {
+    name: 'Zelo',
+    kind: 'Startup',
+    description: 'Proteção contra golpes digitais: verifica mensagens, links e prints, com a Bia como assistente.',
+    logo: 'zelo.svg',
+    href: 'https://zelodigital.app',
+    badge: 'Beta',
+    stack: [tech.nextjs, tech.typescript, tech.tailwind],
+  },
+  {
     name: 'Bizu',
     kind: 'App mobile',
     description: 'Aplicativo de estudo para vestibulares, com questões, simulados e estatísticas.',
